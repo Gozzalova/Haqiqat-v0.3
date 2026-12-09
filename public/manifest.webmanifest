@@ -1,0 +1,15 @@
+{
+  "name": "Haqiqat — правовая помощь при дипфейках",
+  "short_name": "Haqiqat",
+  "description": "Проверка фото, видео и голоса на дипфейк и правовая помощь при мошенничестве с ИИ: оценка нарушений, план действий, заявление в ОВД.",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F7F9",
+  "theme_color": "#0F5E9C",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

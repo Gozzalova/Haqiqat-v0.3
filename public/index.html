@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F5E9C">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>Haqiqat — правовая помощь при дипфейках</title>
+<style>
+  :root{color-scheme:light;--ink:#0F172A;--muted:#475569;--line:#E4E7EC;--bg:#F6F7F9;--card:#FFFFFF;--accent:#0F5E9C;--accent-soft:#E8F1F9;--warn:#B54708;--warn-soft:#FEF0E7;--ok:#067647;--ok-soft:#ECFDF3;--danger:#B42318;--danger-soft:#FEF3F2}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  body.big{font-size:118%}
+  #app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+  h1{font-size:1.65em;line-height:1.2;margin:0}
+  h2{font-size:1.2em;margin:0}
+  p{margin:0;line-height:1.5}
+  .muted{color:var(--muted)}
+  .small{font-size:.86em}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:8px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25em;background:none;border:0;color:var(--ink);padding:0;cursor:pointer;font-family:inherit}
+  .logo{width:34px;height:34px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+  .langs{display:flex;background:#E4E7EC;border-radius:10px;padding:3px}
+  .langs button{border:0;background:transparent;border-radius:8px;padding:6px 10px;min-height:34px;font-weight:600;font-size:.85em;color:var(--muted);cursor:pointer;font-family:inherit}
+  .langs button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+  .stack{display:flex;flex-direction:column;gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .hero{background:#0B1220;color:#F8FAFC;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+  .hero p{color:#CBD5E1}
+  .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;font-family:inherit;font-size:1em;color:var(--ink)}
+  .opt:hover{border-color:#98A2B3}
+  .opt .t{font-weight:600}
+  .opt .s{font-size:.85em;color:var(--muted);margin-top:2px}
+  .ico{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .btn{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;font-size:1em;border:0;cursor:pointer;width:100%;font-family:inherit;text-decoration:none;padding:0 16px}
+  .btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+  .btn.link{background:transparent;color:var(--accent);min-height:44px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .back{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--accent);font-weight:600;font-size:.95em;padding:8px 0;cursor:pointer;margin-bottom:6px;font-family:inherit;min-height:44px}
+  .q{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-bottom:1px solid #F2F4F7}
+  .q:last-child{border-bottom:0}
+  .yn{display:flex;gap:8px}
+  .yn button{flex:1;min-height:44px;border-radius:10px;border:1px solid #D0D5DD;background:#fff;font-weight:600;font-size:.95em;color:var(--muted);cursor:pointer;font-family:inherit}
+  .yn button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .viol{border-left:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+  .viol .law{font-size:.85em;color:var(--accent);font-weight:600}
+  .det{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-top:1px solid var(--line)}
+  .det:first-of-type{border-top:0}
+  .det .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .det .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+  .det .bar span{display:block;height:100%}
+  .alert{border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+  .alert.red{background:var(--danger-soft);border:1px solid #FECDCA}
+  .alert.orange{background:var(--warn-soft);border:1px solid #F9DBAF}
+  .alert.green{background:var(--ok-soft);border:1px solid #ABEFC6}
+  .alert b{font-size:1em}
+  label.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;line-height:1.4}
+  label.chk input{width:22px;height:22px;accent-color:var(--accent);margin:0;flex-shrink:0}
+  .field{display:flex;flex-direction:column;gap:6px;font-size:.9em;font-weight:600;color:var(--muted)}
+  .field input,.field textarea{font:inherit;font-weight:400;font-size:1em;color:var(--ink);border:1px solid #D0D5DD;border-radius:10px;padding:12px;background:#fff;width:100%}
+  .field textarea{min-height:110px;resize:vertical}
+  pre.doc{white-space:pre-wrap;font-family:inherit;font-size:.92em;line-height:1.55;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0}
+  .meter{height:10px;border-radius:5px;background:#F2F4F7;overflow:hidden}
+  .meter span{display:block;height:100%;border-radius:5px}
+  .steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;line-height:1.45}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F2F4F7}
+  .row:last-child{border-bottom:0}
+  .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+  .switch input{width:22px;height:22px;accent-color:var(--accent)}
+  .foot{margin-top:auto;padding-top:24px;text-align:center}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 16px;border-radius:10px;font-size:.9em;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  .preview{width:100%;max-height:320px;object-fit:contain;border-radius:12px;background:#E4E7EC}
+  .score{font-size:2.6em;font-weight:800;line-height:1}
+  .spin{width:28px;height:28px;border:3px solid #B2CCE6;border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;flex-shrink:0}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+  .filebtn{position:relative;overflow:hidden}
+  .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  :focus-visible{outline:3px solid #84ADFF;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+const ICON = {
+  shield:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+  call:'<path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/>',
+  me:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
+  star:'<path d="M3 11l18-8-8 18-2-8-8-2z"/>',
+  news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
+  link:'<path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/>',
+  cam:'<path d="M4 7h3l2-3h6l2 3h3a1 1 0 011 1v11a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1z"/><circle cx="12" cy="13" r="4"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
+};
+const svg = (p) => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F5E9C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+
+/* ---------- Тексты ---------- */
+const T = {
+ru: {
+  auto:'Проверить фото, видео или голосовое', autoSub:'ИИ оценит, создано ли фото, видео или голос нейросетью',
+  aTitle:'Проверка фото, видео и голоса', aConsent:'Перед загрузкой',
+  aC1:'Я загружаю своё фото, видео или голосовое, материал с согласия изображённого человека или материал, который мне прислали в подозрительной ситуации, чтобы защитить свои права.',
+  aC2:'Я понимаю, что фото, кадры из видео или аудиозапись будут отправлены на анализ во внешний сервис (Reality Defender, США; голос может проверяться через Resemble AI) и не сохраняются в приложении.',
+  aPolicy:'Политика конфиденциальности',
+  aPick:'Выбрать фото, видео или аудио', aChange:'Выбрать другой файл', aFormats:'Фото: JPEG, PNG, WebP. Видео: MP4 и другие форматы, которые открывает ваш телефон. Голосовые и аудио: OGG, OPUS, MP3, M4A, WAV, AAC, FLAC.',
+  aVideoNote:'Для видео проверяются 3 кадра: в начале, середине и конце. Само видео никуда не отправляется. Звук из видео не проверяется: чтобы проверить голос, загрузите его отдельным аудиофайлом. Одна проверка видео расходует 3 проверки из лимита.',
+  aAudioNote:'Проверяется сам голос: создан ли он нейросетью (клонирование голоса). Нужна запись от 12 секунд до 5 минут. Русскую речь сервис поддерживает, а узбекскую и каракалпакскую речь он официально не поддерживает, поэтому результат будет менее надёжным.', aAudioDur:'Длительность записи: {d}',
+  aAudioNoteRs:'Проверяется сам голос: создан ли он нейросетью (клонирование голоса). Нужна запись от 3 секунд до 2 минут. Сервис обучен на многих языках, но его точность на узбекской и каракалпакской речи официально не проверялась.',
+  aChunks:'Похожи на подделку {f} из {n} фрагментов записи.', aSrc:'Вероятный источник голоса: {s}.', aBy:'Проверено сервисом {p}.',
+  aResAud:{AUTHENTIC:['Похоже на живой голос','green'],FAKE:['Похоже на голос, созданный нейросетью','red'],NOT_APPLICABLE:['Эту запись не удалось оценить (например, в ней нет речи)','orange']},
+  aNoteAud:'Это вероятностная оценка, а не окончательный вывод. Даже если голос похож на настоящий, а у вас просят деньги, перезвоните человеку сами по известному вам номеру.',
+  aFrameProg:'Проверяем кадр {i} из {n}…', aFrames:'Результаты по кадрам', aFrame:'Кадр', aVideoScore:'наибольшая вероятность подделки среди кадров',
+  aCode:'Код доступа (если вам его дали)', aCheck:'Проверить', aChecking:'Проверяем… обычно это занимает до минуты.',
+  aScore:'вероятность подделки по оценке сервиса',
+  aWhy:'На чём основан вывод', aWhyTop:'Сильнее всего сработали:', aWhyNone:'Ни одна из проверок не нашла явных признаков подделки.', aWhyFrame:'Показаны детали для кадра {i} — самого подозрительного.', aWhyNote:'Сервис сообщает, какие виды проверок сработали и насколько уверенно. Он не указывает конкретные места в фото или записи.',
+  aArea:{face:'по лицу',full:'по всему изображению'},
+  aDet:{cedar:['Следы генеративной сети (GAN)','неестественная текстура кожи, волос, фона, типичная для старых генераторов лиц'],elm:['Следы диффузионной нейросети','признаки картинок из Midjourney, Stable Diffusion, DALL·E и похожих сервисов'],oak:['Подмена лица (FaceSwap)','признаки того, что лицо одного человека вставили на фото другого'],pine:['Общий детектор подделок','разные виды обработки нейросетью'],context:['Анализ контекста','проверка сюжета и окружения, а не пикселей'],everest:['Синтетическая речь','отличает голос, созданный нейросетью, от живой речи'],marconi:['Следы генерации голоса','характерные искажения, которые оставляют программы клонирования голоса'],slim:['Манера речи','неестественные интонации, паузы и построение фраз'],resemble:['Детектор синтетической речи Resemble AI','модель, обученная отличать сгенерированный голос от живого на разных языках']},
+  aLvl:['слабо','заметно','сильно'],
+  aRes:{AUTHENTIC:['Похоже на настоящее фото','green'],SUSPICIOUS:['Результат сомнительный','orange'],FAKE:['Похоже на подделку','red'],NOT_APPLICABLE:['Это фото не удалось оценить (например, на нём нет лица)','orange'],UNABLE_TO_EVALUATE:['Сервис не смог оценить фото','orange'],DOWNLOAD_FAILED:['Сервис не смог получить файл','orange']},
+  aNote:'Это вероятностная оценка, а не окончательный вывод. Для суда нужна экспертиза. Даже если фото похоже на настоящее, а у вас просят деньги, перепроверьте человека через другой канал.',
+  aGoLegal:'Получить правовую помощь', aAgain:'Проверить другой файл',
+  aErr:{need_code:'Нужен верный код доступа.',too_big:'Файл слишком большой (больше 4 МБ). Для аудио выберите запись покороче.',bad_type:'Этот формат не поддерживается.',short:'Запись слишком короткая: нужно не меньше {s} секунд речи.',long:'Запись слишком длинная: можно проверить до {m} мин.',audio:'Не удалось прочитать аудиофайл. Попробуйте другой формат.',limit:'Лимит проверок исчерпан. Попробуйте позже.',no_key:'Сервис проверки ещё не настроен.',bad_key:'Сервис проверки настроен неверно.',timeout:'Проверка заняла слишком много времени. Попробуйте ещё раз.',offline:'Нет связи с сервером. Проверьте интернет.',def:'Не удалось выполнить проверку. Попробуйте позже.',video:'Не удалось прочитать видео. Попробуйте другое видео или формат MP4.'},
+  tagline:'Правовая помощь, если вы столкнулись с дипфейком или мошенничеством с ИИ.',
+  heroTitle:'Что случилось?', heroSub:'Выберите ситуацию — мы зададим несколько вопросов и подскажем, что делать по закону.',
+  selfcheck:'Не уверены, подделка ли это?', selfcheckSub:'Пройдите самопроверку по признакам',
+  sit:{
+    call:['Звонок или голосовое от близкого','Просят срочно перевести деньги'],
+    me:['Видео или фото со мной','Моё лицо или голос использовали без согласия'],
+    star:['Реклама с известным человеком','Казино, инвестиции, «выплаты»'],
+    news:['Подозрительная новость','Видео с чиновником или блогером'],
+    link:['Странная ссылка или файл','«Посмотри фото», «открой приложение»']
+  },
+  q:{
+    money:'Требовали деньги, код из SMS или данные карты?',
+    paid:'Вы уже перевели деньги или сообщили код?',
+    real:'На материале реальный человек (вы или ваш знакомый)?',
+    spread:'Материал уже распространяется (каналы, группы, соцсети)?',
+    intimate:'Материал интимного или унижающего характера?',
+    minor:'На материале изображён ребёнок (до 18 лет)?',
+    label:'Есть пометка, что материал создан ИИ?',
+    install:'Вы открыли файл или установили приложение по ссылке?'
+  },
+  yes:'Да', no:'Нет', back:'Назад', next:'Показать оценку', answerAll:'Ответьте на все вопросы',
+  questionsTitle:'Несколько вопросов',
+  resultTitle:'Правовая оценка', possible:'Что могло быть нарушено',
+  noViol:'Явных нарушений по вашим ответам не видно. Сохраните материалы — ситуация может измениться.',
+  urgentPaid:'Срочно: позвоните в банк по номеру на обратной стороне карты и заблокируйте её. Чем быстрее, тем больше шансов вернуть деньги.',
+  urgentMinor:'Материал с ребёнком: не пересылайте его никому, даже чтобы «показать». Сразу обращайтесь в ОВД (102).',
+  urgentIntimate:'Материал интимного характера: не вступайте в переписку с шантажистом и не платите. Сохраните доказательства и обратитесь в ОВД.',
+  disclaimer:'Это справочная информация, а не юридическая консультация. Номера статей сверяйте с актуальной редакцией на lex.uz.',
+  toPlan:'Что делать дальше',
+  viol:{
+    fraud:['Мошенничество','ст. 168 УК РУз','Завладение деньгами или имуществом путём обмана или злоупотребления доверием.'],
+    extortion:['Вымогательство (шантаж)','ст. 165 УК РУз','Требование денег под угрозой распространить сведения или материалы.'],
+    pdata:['Незаконная обработка персональных данных','Закон «О персональных данных» (ЗРУ-547); ЗРУ-1115 от 21.01.2026','Использование лица, голоса и других данных человека без его согласия.'],
+    libel:['Клевета','ст. 139 УК РУз','Распространение заведомо ложных сведений, порочащих человека.'],
+    fake:['Распространение ложной информации','ст. 202-2 КоАО РУз','Распространение заведомо ложной информации, угрожающей общественному порядку.'],
+    label:['Нарушение требования маркировки ИИ-контента','ЗРУ-1115 от 21.01.2026','Контент, созданный ИИ, должен быть помечен.'],
+    access:['Неправомерный доступ к информации','Преступления в сфере информационных технологий, УК РУз','Получение доступа к телефону, аккаунту или карте через вредоносный файл или ссылку.'],
+    intimate:['Распространение материалов интимного характера','УК РУз — уточните квалификацию у юриста','Создание и распространение таких материалов без согласия — серьёзное нарушение.']
+  },
+  planTitle:'План действий', evidence:'1. Сохраните доказательства', ofN:'из',
+  ev:['Сам файл в исходном виде (не пересжатый)','Скриншоты переписки и профиля отправителя','Ссылку, дату и время получения','Номер телефона или аккаунт отправителя','Чеки и выписки, если были переводы'],
+  where:'2. Куда обращаться',
+  whereList:[['ОВД (полиция)','102'],['Ваш банк','номер на карте'],['Платформа, где размещён материал','кнопка «Пожаловаться»']],
+  stmtTitle:'3. Заявление в ОВД', stmtSub:'Заполните поля — мы составим текст заявления. Данные никуда не отправляются.',
+  fName:'Ф. И. О. (от кого — например, «Ивановой Анны»)', fAddr:'Адрес', fPhone:'Телефон', fDistrict:'Район / город (для шапки заявления)', fDate:'Дата события', fDesc:'Что произошло (своими словами)',
+  makeStmt:'Составить заявление', copy:'Скопировать', download:'Скачать .txt', copied:'Текст скопирован',
+  newCase:'Новая ситуация',
+  scTitle:'Самопроверка', scSub:'Отметьте, что вы заметили. Это не замена экспертизе, но помогает принять решение.',
+  signs:['Неестественное моргание или «застывший» взгляд','Размытая граница лица, волос или шеи','Губы не совпадают со звуком','Голос «металлический», без дыхания и пауз','Странные пальцы, уши, украшения, надписи на фоне','Человек говорит то, что ему несвойственно, и торопит'],
+  scLow:'Явных признаков мало. Но если просят деньги — всё равно перезвоните человеку сами по известному номеру.',
+  scMid:'Есть признаки подделки. Не действуйте по просьбам из этого материала, перепроверьте через другой канал.',
+  scHigh:'Много признаков подделки. Скорее всего, это дипфейк. Перейдите к правовой помощи.',
+  scGo:'Получить правовую помощь',
+  settings:'Крупный шрифт',
+  privacy:'Ответы на вопросы и данные заявления остаются в вашем браузере. На сервер уходит только фото, которое вы сами отправили на проверку.',
+  qqNote:'Qaraqalpaq tilindegi awdarma tayarlanbaqta. Házirshe ózbek tilindegi variant kórsetilgen.',
+  stmt:(d)=>`Начальнику ОВД ${d.district||'[район / город]'}
+от ${d.name||'[Ф. И. О.]'},
+проживающего(ей) по адресу: ${d.addr||'[адрес]'},
+тел.: ${d.phone||'[телефон]'}
+
+ЗАЯВЛЕНИЕ
+
+${d.date||'[дата]'} я столкнулся(лась) со следующей ситуацией: ${d.sit}.
+
+${d.desc||'[опишите, что произошло: кто связался, что требовали, что вы сделали]'}
+
+Полагаю, что в действиях неустановленных лиц могут усматриваться признаки следующих правонарушений:
+${d.viol}
+
+Прошу провести проверку по данному факту и привлечь виновных лиц к ответственности.
+
+Прилагаю:
+${d.ev}
+
+Дата: ____________          Подпись: ____________`
+},
+uz: {
+  auto:'Surat, video yoki ovozli xabarni tekshirish', autoSub:'Sun\'iy intellekt surat, video yoki ovoz neyrotarmoq tomonidan yaratilganini baholaydi',
+  aTitle:'Surat, video va ovozni tekshirish', aConsent:'Yuklashdan oldin',
+  aC1:'Men o\'z suratim, videom yoki ovozli xabarimni, tasvirlangan insonning roziligi bilan olingan materialni yoki shubhali vaziyatda menga yuborilgan materialni o\'z huquqlarimni himoya qilish uchun yuklayapman.',
+  aC2:'Surat, videodan olingan kadrlar yoki audioyozuv tahlil uchun tashqi xizmatga (Reality Defender, AQSh; ovoz Resemble AI orqali tekshirilishi mumkin) yuborilishini va ilovada saqlanmasligini tushunaman.',
+  aPolicy:'Maxfiylik siyosati',
+  aPick:'Surat, video yoki audio tanlash', aChange:'Boshqa fayl tanlash', aFormats:'Surat: JPEG, PNG, WebP. Video: MP4 va telefoningiz ochadigan boshqa formatlar. Ovozli xabar va audio: OGG, OPUS, MP3, M4A, WAV, AAC, FLAC.',
+  aVideoNote:'Video uchun 3 ta kadr tekshiriladi: boshida, o\'rtasida va oxirida. Videoning o\'zi hech qayerga yuborilmaydi. Videodagi ovoz tekshirilmaydi: ovozni tekshirish uchun uni alohida audiofayl sifatida yuklang. Bitta video tekshiruvi limitdan 3 ta tekshiruvni sarflaydi.',
+  aAudioNote:'Ovozning o\'zi tekshiriladi: u neyrotarmoq tomonidan yaratilganmi (ovozni klonlash). 12 soniyadan 5 daqiqagacha bo\'lgan yozuv kerak. Xizmat rus tilidagi nutqni qo\'llab-quvvatlaydi, o\'zbek va qoraqalpoq nutqini rasman qo\'llab-quvvatlamaydi, shuning uchun natija kamroq ishonchli bo\'ladi.', aAudioDur:'Yozuv davomiyligi: {d}',
+  aAudioNoteRs:'Ovozning o\'zi tekshiriladi: u neyrotarmoq tomonidan yaratilganmi (ovozni klonlash). 3 soniyadan 2 daqiqagacha bo\'lgan yozuv kerak. Xizmat ko\'p tillarda o\'qitilgan, lekin uning o\'zbek va qoraqalpoq nutqidagi aniqligi rasman tekshirilmagan.',
+  aChunks:'Yozuvning {n} ta qismidan {f} tasi soxtaga o\'xshaydi.', aSrc:'Ovozning taxminiy manbasi: {s}.', aBy:'{p} xizmati tomonidan tekshirildi.',
+  aResAud:{AUTHENTIC:['Jonli ovozga o\'xshaydi','green'],FAKE:['Neyrotarmoq yaratgan ovozga o\'xshaydi','red'],NOT_APPLICABLE:['Bu yozuvni baholab bo\'lmadi (masalan, unda nutq yo\'q)','orange']},
+  aNoteAud:'Bu ehtimoliy baho, yakuniy xulosa emas. Ovoz haqiqiyga o\'xshasa ham, sizdan pul so\'ralayotgan bo\'lsa, odamga o\'zingiz biladigan raqam orqali qayta qo\'ng\'iroq qiling.',
+  aFrameProg:'{n} ta kadrdan {i}-kadr tekshirilmoqda…', aFrames:'Kadrlar bo\'yicha natijalar', aFrame:'Kadr', aVideoScore:'kadrlar orasidagi eng yuqori soxtalik ehtimoli',
+  aCode:'Kirish kodi (agar sizga berilgan bo\'lsa)', aCheck:'Tekshirish', aChecking:'Tekshirilmoqda… odatda bir daqiqagacha vaqt oladi.',
+  aScore:'xizmat bahosiga ko\'ra soxtalik ehtimoli',
+  aWhy:'Xulosa nimaga asoslangan', aWhyTop:'Eng kuchli signal bergan tekshiruvlar:', aWhyNone:'Hech bir tekshiruv soxtalikning aniq belgilarini topmadi.', aWhyFrame:'{i}-kadr — eng shubhali kadr tafsilotlari ko\'rsatilgan.', aWhyNote:'Xizmat qaysi turdagi tekshiruvlar qanchalik ishonch bilan ishlaganini aytadi. U fayldagi aniq joylarni ko\'rsatmaydi.',
+  aArea:{face:'yuz bo\'yicha',full:'butun tasvir bo\'yicha'},
+  aDet:{cedar:['Generativ tarmoq (GAN) izlari','eski yuz generatorlariga xos teri, soch va fonning g\'ayritabiiy teksturasi'],elm:['Diffuziya neyrotarmog\'i izlari','Midjourney, Stable Diffusion, DALL·E va shunga o\'xshash xizmatlar rasmlariga xos belgilar'],oak:['Yuzni almashtirish (FaceSwap)','bir odamning yuzi boshqa odamning suratiga qo\'yilganligi belgilari'],pine:['Umumiy soxtalik detektori','neyrotarmoq bilan ishlov berishning turli ko\'rinishlari'],context:['Kontekst tahlili','piksellar emas, syujet va atrof-muhit tekshiruvi'],everest:['Sintetik nutq','neyrotarmoq yaratgan ovozni jonli nutqdan ajratadi'],marconi:['Ovoz generatsiyasi izlari','ovozni klonlash dasturlari qoldiradigan xos buzilishlar'],slim:['Nutq uslubi','g\'ayritabiiy ohang, pauzalar va gap tuzilishi'],resemble:['Resemble AI sintetik nutq detektori','turli tillarda generatsiya qilingan ovozni jonli ovozdan ajratishga o\'rgatilgan model']},
+  aLvl:['kuchsiz','sezilarli','kuchli'],
+  aRes:{AUTHENTIC:['Haqiqiy suratga o\'xshaydi','green'],SUSPICIOUS:['Natija shubhali','orange'],FAKE:['Soxtaga o\'xshaydi','red'],NOT_APPLICABLE:['Bu suratni baholab bo\'lmadi (masalan, unda yuz yo\'q)','orange'],UNABLE_TO_EVALUATE:['Xizmat suratni baholay olmadi','orange'],DOWNLOAD_FAILED:['Xizmat faylni ololmadi','orange']},
+  aNote:'Bu ehtimoliy baho, yakuniy xulosa emas. Sud uchun ekspertiza kerak. Surat haqiqiyga o\'xshasa ham, sizdan pul so\'rashsa, insonni boshqa kanal orqali tekshiring.',
+  aGoLegal:'Huquqiy yordam olish', aAgain:'Boshqa faylni tekshirish',
+  aErr:{need_code:'To\'g\'ri kirish kodi kerak.',too_big:'Fayl juda katta (4 MB dan ortiq). Audio uchun qisqaroq yozuv tanlang.',bad_type:'Bu format qo\'llab-quvvatlanmaydi.',short:'Yozuv juda qisqa: kamida {s} soniya nutq kerak.',long:'Yozuv juda uzun: {m} daqiqagacha tekshirish mumkin.',audio:'Audiofaylni o\'qib bo\'lmadi. Boshqa formatni sinab ko\'ring.',limit:'Tekshiruvlar limiti tugadi. Keyinroq urinib ko\'ring.',no_key:'Tekshirish xizmati hali sozlanmagan.',bad_key:'Tekshirish xizmati noto\'g\'ri sozlangan.',timeout:'Tekshiruv juda uzoq davom etdi. Qayta urinib ko\'ring.',offline:'Server bilan aloqa yo\'q. Internetni tekshiring.',def:'Tekshiruvni bajarib bo\'lmadi. Keyinroq urinib ko\'ring.',video:'Videoni o\'qib bo\'lmadi. Boshqa video yoki MP4 formatini sinab ko\'ring.'},
+  tagline:'Deepfeyk yoki sun\'iy intellekt yordamidagi firibgarlikka duch kelsangiz — huquqiy yordam.',
+  heroTitle:'Nima yuz berdi?', heroSub:'Vaziyatni tanlang — bir nechta savol beramiz va qonun bo\'yicha nima qilish kerakligini aytamiz.',
+  selfcheck:'Bu soxtami yoki yo\'qmi, ishonchingiz komil emasmi?', selfcheckSub:'Belgilar bo\'yicha o\'zingiz tekshiring',
+  sit:{
+    call:['Yaqin kishidan qo\'ng\'iroq yoki ovozli xabar','Shoshilinch pul o\'tkazishni so\'rashmoqda'],
+    me:['Men tasvirlangan video yoki surat','Yuzim yoki ovozim roziligimsiz ishlatilgan'],
+    star:['Mashhur inson ishtirokidagi reklama','Kazino, investitsiya, «to\'lovlar»'],
+    news:['Shubhali yangilik','Amaldor yoki bloger ishtirokidagi video'],
+    link:['G\'alati havola yoki fayl','«Suratni ko\'r», «ilovani och»']
+  },
+  q:{
+    money:'Pul, SMS-kod yoki karta ma\'lumotlarini talab qilishdimi?',
+    paid:'Pul o\'tkazdingizmi yoki kodni aytdingizmi?',
+    real:'Materialda haqiqiy inson (siz yoki tanishingiz) bormi?',
+    spread:'Material allaqachon tarqalmoqdami (kanallar, guruhlar, ijtimoiy tarmoqlar)?',
+    intimate:'Material intim yoki kamsituvchi xarakterdami?',
+    minor:'Materialda bola (18 yoshgacha) tasvirlanganmi?',
+    label:'Material sun\'iy intellekt yordamida yaratilgani haqida belgi bormi?',
+    install:'Havola orqali faylni ochdingizmi yoki ilova o\'rnatdingizmi?'
+  },
+  yes:'Ha', no:'Yo\'q', back:'Orqaga', next:'Baholashni ko\'rsatish', answerAll:'Barcha savollarga javob bering',
+  questionsTitle:'Bir nechta savol',
+  resultTitle:'Huquqiy baho', possible:'Nima buzilgan bo\'lishi mumkin',
+  noViol:'Javoblaringizga ko\'ra aniq huquqbuzarlik ko\'rinmaydi. Materiallarni saqlab qo\'ying — vaziyat o\'zgarishi mumkin.',
+  urgentPaid:'Shoshilinch: kartaning orqasidagi raqam orqali bankka qo\'ng\'iroq qiling va kartani bloklang. Qanchalik tez bo\'lsa, pulni qaytarish imkoniyati shunchalik yuqori.',
+  urgentMinor:'Bola ishtirokidagi material: uni hech kimga yubormang, hatto «ko\'rsatish» uchun ham. Darhol IIBga (102) murojaat qiling.',
+  urgentIntimate:'Intim xarakterdagi material: shantajchi bilan yozishmang va pul to\'lamang. Dalillarni saqlang va IIBga murojaat qiling.',
+  disclaimer:'Bu ma\'lumot uchun, yuridik maslahat emas. Moddalar raqamini lex.uz dagi amaldagi tahrir bilan solishtiring.',
+  toPlan:'Keyin nima qilish kerak',
+  viol:{
+    fraud:['Firibgarlik','O\'zR JK 168-modda','Aldash yoki ishonchni suiiste\'mol qilish yo\'li bilan pul yoki mol-mulkni egallash.'],
+    extortion:['Tovlamachilik (shantaj)','O\'zR JK 165-modda','Ma\'lumot yoki materiallarni tarqatish bilan qo\'rqitib, pul talab qilish.'],
+    pdata:['Shaxsga doir ma\'lumotlarga qonunga xilof ishlov berish','«Shaxsga doir ma\'lumotlar to\'g\'risida»gi Qonun (O\'RQ-547); O\'RQ-1115 (21.01.2026)','Insonning yuzi, ovozi va boshqa ma\'lumotlaridan uning roziligisiz foydalanish.'],
+    libel:['Tuhmat','O\'zR JK 139-modda','Insonni sharmanda qiluvchi bila turib yolg\'on ma\'lumotlarni tarqatish.'],
+    fake:['Yolg\'on axborotni tarqatish','O\'zR MJtK 202-2-modda','Jamoat tartibiga tahdid soluvchi bila turib yolg\'on axborotni tarqatish.'],
+    label:['Sun\'iy intellekt kontentini belgilash talabini buzish','O\'RQ-1115 (21.01.2026)','Sun\'iy intellekt yaratgan kontent belgilanishi shart.'],
+    access:['Axborotga qonunga xilof kirish','O\'zR JK, axborot texnologiyalari sohasidagi jinoyatlar','Zararli fayl yoki havola orqali telefon, akkaunt yoki kartaga kirish.'],
+    intimate:['Intim xarakterdagi materiallarni tarqatish','O\'zR JK — kvalifikatsiyani yurist bilan aniqlang','Bunday materiallarni roziliksiz yaratish va tarqatish — jiddiy huquqbuzarlik.']
+  },
+  planTitle:'Harakatlar rejasi', evidence:'1. Dalillarni saqlang', ofN:'dan',
+  ev:['Faylning o\'zi, asl holatida','Yozishmalar va jo\'natuvchi profilining skrinshotlari','Havola, olingan sana va vaqt','Jo\'natuvchining telefon raqami yoki akkaunti','Pul o\'tkazilgan bo\'lsa, cheklar va ko\'chirmalar'],
+  where:'2. Qayerga murojaat qilish kerak',
+  whereList:[['IIB (militsiya)','102'],['Bankingiz','kartadagi raqam'],['Material joylashgan platforma','«Shikoyat qilish» tugmasi']],
+  stmtTitle:'3. IIBga ariza', stmtSub:'Maydonlarni to\'ldiring — ariza matnini tuzib beramiz. Ma\'lumotlar hech qayerga yuborilmaydi.',
+  fName:'F. I. Sh.', fAddr:'Manzil', fPhone:'Telefon', fDistrict:'Tuman / shahar (ariza sarlavhasi uchun)', fDate:'Voqea sanasi', fDesc:'Nima yuz berdi (o\'z so\'zlaringiz bilan)',
+  makeStmt:'Ariza tuzish', copy:'Nusxa olish', download:'.txt yuklab olish', copied:'Matn nusxalandi',
+  newCase:'Yangi vaziyat',
+  scTitle:'O\'zini tekshirish', scSub:'Nimani sezganingizni belgilang. Bu ekspertizaning o\'rnini bosmaydi, lekin qaror qabul qilishga yordam beradi.',
+  signs:['G\'ayritabiiy ko\'z qisish yoki «qotib qolgan» nigoh','Yuz, soch yoki bo\'yin chegarasi xira','Lablar ovozga mos kelmaydi','Ovoz «metall»ga o\'xshaydi, nafas va pauzalarsiz','G\'alati barmoqlar, quloqlar, taqinchoqlar, fondagi yozuvlar','Inson o\'ziga xos bo\'lmagan gaplarni aytadi va shoshiltiradi'],
+  scLow:'Aniq belgilar kam. Lekin pul so\'rashsa — baribir o\'sha insonga o\'zingiz ma\'lum raqam orqali qo\'ng\'iroq qiling.',
+  scMid:'Soxtalik belgilari bor. Ushbu materialdagi so\'rovlar bo\'yicha harakat qilmang, boshqa kanal orqali tekshiring.',
+  scHigh:'Soxtalik belgilari ko\'p. Ehtimol, bu deepfeyk. Huquqiy yordamga o\'ting.',
+  scGo:'Huquqiy yordam olish',
+  settings:'Katta shrift',
+  privacy:'Savollarga javoblar va ariza ma\'lumotlari brauzeringizda qoladi. Serverga faqat siz tekshirish uchun yuborgan surat ketadi.',
+  qqNote:'',
+  stmt:(d)=>`${d.district||'[tuman / shahar]'} IIB boshlig'iga
+${d.addr||'[manzil]'} manzilida yashovchi
+${d.name||'[F. I. Sh.]'} tomonidan,
+tel.: ${d.phone||'[telefon]'}
+
+ARIZA
+
+${d.date||'[sana]'} kuni men quyidagi vaziyatga duch keldim: ${d.sit}.
+
+${d.desc||'[nima yuz berganini yozing: kim bog\'landi, nima talab qilindi, siz nima qildingiz]'}
+
+Noma'lum shaxslarning harakatlarida quyidagi huquqbuzarliklar alomatlari bo'lishi mumkin deb hisoblayman:
+${d.viol}
+
+Ushbu holat yuzasidan tekshiruv o'tkazishingizni va aybdorlarni javobgarlikka tortishingizni so'rayman.
+
+Ilova qilinadi:
+${d.ev}
+
+Sana: ____________          Imzo: ____________`
+},
+qq: {
+  auto:'Súwret, video yamasa dawıslı xabardı tekseriw', autoSub:'Jasalma intellekt súwret, video yamasa dawıstıń neyrotarmaq arqalı jasalǵanın bahalaydı',
+  aTitle:'Súwret, video hám dawıstı tekseriw', aConsent:'Júklewden aldın',
+  aC1:'Men óz súwretimdi, videomdı yamasa dawıslı xabarımdı, súwrettegi adamnıń razılıǵı menen alınǵan materialdı yamasa gúmanlı jaǵdayda maǵan jiberilgen materialdı óz huqıqlarımdı qorǵaw ushın júklep atırman.',
+  aC2:'Súwret, videodan alınǵan kadrlar yamasa audiojazba analiz ushın sırtqı xızmetke (Reality Defender, AQSH; dawıs Resemble AI arqalı tekseriliwi múmkin) jiberiletuǵının hám qosımshada saqlanbaytuǵının túsinemen.',
+  aPolicy:'Qupıyalılıq siyasatı',
+  aPick:'Súwret, video yamasa audio tańlaw', aChange:'Basqa fayl tańlaw', aFormats:'Súwret: JPEG, PNG, WebP. Video: MP4 hám telefonıńız ashatuǵın basqa formatlar. Dawıslı xabar hám audio: OGG, OPUS, MP3, M4A, WAV, AAC, FLAC.',
+  aVideoNote:'Video ushın 3 kadr tekseriledi: basında, ortasında hám aqırında. Videonıń ózi hesh jerge jiberilmeydi. Videodaǵı dawıs tekserilmeydi: dawıstı tekseriw ushın onı bólek audiofayl etip júkleń. Bir video tekseriwi limitten 3 tekseriwdi jumsaydı.',
+  aAudioNote:'Dawıstıń ózi tekseriledi: ol neyrotarmaq arqalı jasalǵan ba (dawıstı klonlaw). 12 sekundtan 5 minutqa shekemgi jazba kerek. Xızmet orıs tilindegi sóylewdi qollap-quwatlaydı, ózbek hám qaraqalpaq sóylewin rásmiy qollap-quwatlamaydı, sonlıqtan nátiyje azıraq isenimli boladı.', aAudioDur:'Jazbanıń uzaqlıǵı: {d}',
+  aAudioNoteRs:'Dawıstıń ózi tekseriledi: ol neyrotarmaq arqalı jasalǵan ba (dawıstı klonlaw). 3 sekundtan 2 minutqa shekemgi jazba kerek. Xızmet kóp tillerde oqıtılǵan, biraq onıń ózbek hám qaraqalpaq sóylewindegi anıqlıǵı rásmiy tekserilmegen.',
+  aChunks:'Jazbanıń {n} bóleginen {f} jasalmaǵa uqsaydı.', aSrc:'Dawıstıń shamalı deregi: {s}.', aBy:'{p} xızmeti tárepinen tekserildi.',
+  aResAud:{AUTHENTIC:['Tiri dawısqa uqsaydı','green'],FAKE:['Neyrotarmaq jasaǵan dawısqa uqsaydı','red'],NOT_APPLICABLE:['Bul jazbanı bahalaw múmkin bolmadı (mısalı, onda sóylew joq)','orange']},
+  aNoteAud:'Bul itimallıq bahası, aqırǵı juwmaq emes. Dawıs haqıyqıyǵa uqsasa da, sizden aqsha sorap atırǵan bolsa, adamǵa ózińiz biletuǵın nomer arqalı qaytadan qońıraw etiń.',
+  aFrameProg:'{n} kadrdan {i}-kadr tekserilip atır…', aFrames:'Kadrlar boyınsha nátiyjeler', aFrame:'Kadr', aVideoScore:'kadrlar arasındaǵı eń joqarı jasalma bolıw itimallıǵı',
+  aCode:'Kiriw kodı (eger sizge berilgen bolsa)', aCheck:'Tekseriw', aChecking:'Tekserilip atır… ádette bir minutqa shekem waqıt aladı.',
+  aScore:'xızmet bahası boyınsha jasalma bolıw itimallıǵı',
+  aWhy:'Juwmaq nege tiykarlanǵan', aWhyTop:'Eń kúshli signal bergen tekseriwler:', aWhyNone:'Hesh bir tekseriw jasalmalıqtıń anıq belgilerin tappadı.', aWhyFrame:'{i}-kadr — eń gúmanlı kadrdıń tolıq maǵlıwmatı kórsetilgen.', aWhyNote:'Xızmet qaysı túrdegi tekseriwler qanshelli isenim menen islegenin aytadı. Ol fayldaǵı anıq orınlardı kórsetpeydi.',
+  aArea:{face:'júz boyınsha',full:'pútkil súwret boyınsha'},
+  aDet:{cedar:['Generativ tarmaq (GAN) izleri','eski júz generatorlarına tán teri, shash hám fonnıń tábiyiy emes teksturası'],elm:['Diffuziya neyrotarmaǵı izleri','Midjourney, Stable Diffusion, DALL·E hám usınday xızmetler súwretlerine tán belgiler'],oak:['Júzdi almastırıw (FaceSwap)','bir adamnıń júzi basqa adamnıń súwretine qoyılǵanlıǵınıń belgileri'],pine:['Ulıwma jasalmalıq detektorı','neyrotarmaq penen islew beriwdiń túrli kórinisleri'],context:['Kontekst analizi','pikseller emes, syujet hám átirap tekseriwi'],everest:['Sintetik sóylew','neyrotarmaq jasaǵan dawıstı tiri sóylewden ajıratadı'],marconi:['Dawıs generaciyası izleri','dawıstı klonlaw baǵdarlamaları qaldıratuǵın tán buzılıwlar'],slim:['Sóylew usılı','tábiyiy emes intonaciya, pauzalar hám gáp dúzilisi'],resemble:['Resemble AI sintetik sóylew detektorı','túrli tillerde generaciyalanǵan dawıstı tiri dawıstan ajıratıwǵa úyretilgen model']},
+  aLvl:['hálsiz','sezilerli','kúshli'],
+  aRes:{AUTHENTIC:['Haqıyqıy súwretke uqsaydı','green'],SUSPICIOUS:['Nátiyje gúmanlı','orange'],FAKE:['Jasalmaǵa uqsaydı','red'],NOT_APPLICABLE:['Bul súwretti bahalaw múmkin bolmadı (mısalı, onda júz joq)','orange'],UNABLE_TO_EVALUATE:['Xızmet súwretti bahalay almadı','orange'],DOWNLOAD_FAILED:['Xızmet fayldı ala almadı','orange']},
+  aNote:'Bul itimallıq bahası, juwmaqlawshı juwap emes. Sud ushın ekspertiza kerek. Súwret haqıyqıyǵa uqsasa da, sizden aqsha sorasa, adamdı basqa jol arqalı tekserip kóriń.',
+  aGoLegal:'Huqıqıy járdem alıw', aAgain:'Basqa fayldı tekseriw',
+  aErr:{need_code:'Durıs kiriw kodı kerek.',too_big:'Fayl júdá úlken (4 MB tan artıq). Audio ushın qısqaraq jazba tańlań.',bad_type:'Bul format qollap-quwatlanbaydı.',short:'Jazba júdá qısqa: keminde {s} sekund sóylew kerek.',long:'Jazba júdá uzın: {m} minutqa shekem tekseriw múmkin.',audio:'Audiofayldı oqıw múmkin bolmadı. Basqa formattı sınap kóriń.',limit:'Tekseriwler limiti tawsıldı. Keyinirek urınıp kóriń.',no_key:'Tekseriw xızmeti ele sazlanbaǵan.',bad_key:'Tekseriw xızmeti nadurıs sazlanǵan.',timeout:'Tekseriw júdá uzaq waqıt aldı. Qaytadan urınıp kóriń.',offline:'Server menen baylanıs joq. Internetti tekseriń.',def:'Tekseriwdi orınlaw múmkin bolmadı. Keyinirek urınıp kóriń.',video:'Videonı oqıw múmkin bolmadı. Basqa video yamasa MP4 formatın sınap kóriń.'},
+  tagline:'Dipfeyk yamasa jasalma intellekt járdeminde alayaqlıqqa dus kelseńiz — huqıqıy járdem.',
+  heroTitle:'Ne boldı?', heroSub:'Jaǵdaydı tańlań — bir neshe soraw beremiz hám nızam boyınsha ne islew kerekligin aytamız.',
+  selfcheck:'Bul jasalma ma, joq pa, isenimińiz joq pa?', selfcheckSub:'Belgiler boyınsha ózińiz tekseriń',
+  sit:{
+    call:['Jaqın adamnan qońıraw yamasa dawıslı xabar','Tez arada aqsha awdarıwdı sorap atır'],
+    me:['Men súwretlengen video yamasa súwret','Júzim yamasa dawısım razılıǵımsız paydalanılǵan'],
+    star:['Belgili adam qatnasqan reklama','Kazino, investiciya, «tólemler»'],
+    news:['Gúmanlı jańalıq','Ámeldar yamasa bloger qatnasqan video'],
+    link:['Qızıq siltew yamasa fayl','«Súwretti kór», «qosımshanı ash»']
+  },
+  q:{
+    money:'Aqsha, SMS-kod yamasa karta maǵlıwmatların talap etti me?',
+    paid:'Aqsha awdardıńız ba yamasa kodtı ayttıńız ba?',
+    real:'Materialda haqıyqıy adam (siz yamasa tanısıńız) bar ma?',
+    spread:'Material álleqashan tarqalıp atır ma (kanallar, toparlar, sociallıq tarmaqlar)?',
+    intimate:'Material intim yamasa kemsitiwshi sıpatqa iye me?',
+    minor:'Materialda bala (18 jasqa shekem) súwretlengen be?',
+    label:'Material jasalma intellekt járdeminde jasalǵanı haqqında belgi bar ma?',
+    install:'Siltew arqalı fayldı ashtıńız ba yamasa qosımsha ornattıńız ba?'
+  },
+  yes:'Awa', no:'Yaq', back:'Artqa', next:'Bahanı kórsetiw', answerAll:'Barlıq sorawlarǵa juwap beriń',
+  questionsTitle:'Bir neshe soraw',
+  resultTitle:'Huqıqıy baha', possible:'Neler buzılǵan bolıwı múmkin',
+  noViol:'Juwaplarıńız boyınsha anıq huqıqbuzarlıq kórinbeydi. Materiallardı saqlap qoyıń — jaǵday ózgeriwi múmkin.',
+  urgentPaid:'Shuǵıl: kartanıń artındaǵı nomer arqalı bankke qońıraw etiń hám kartanı bloklań. Qanshelli tez bolsa, aqshanı qaytarıw múmkinshiligi sonshelli joqarı.',
+  urgentMinor:'Bala qatnasqan material: onı hesh kimge jibermeń, hátte «kórsetiw» ushın da. Dárhal IIBke (102) múráját etiń.',
+  urgentIntimate:'Intim sıpattaǵı material: shantajshı menen jazıspań hám aqsha tólemeń. Dálillerdi saqlań hám IIBke múráját etiń.',
+  disclaimer:'Bul maǵlıwmat ushın, yuridikalıq másláhát emes. Statyalar nomerin lex.uz-daǵı ámeldegi redakciya menen salıstırıń.',
+  toPlan:'Keyin ne islew kerek',
+  viol:{
+    fraud:['Alayaqlıq','ÓzR JK 168-statya','Aldaw yamasa isenimdi qıyanet etiw jolı menen aqsha yamasa múlkti iyelew.'],
+    extortion:['Qorqıtıp talap etiw (shantaj)','ÓzR JK 165-statya','Maǵlıwmat yamasa materiallardı tarqatıw menen qorqıtıp, aqsha talap etiw.'],
+    pdata:['Jeke maǵlıwmatlardı nızamǵa qayshı qayta islew','«Jeke maǵlıwmatlar haqqında»ǵı Nızam (ÓRN-547); ÓRN-1115 (21.01.2026)','Adamnıń júzi, dawısı hám basqa maǵlıwmatlarınan onıń razılıǵısız paydalanıw.'],
+    libel:['Jala jabıw','ÓzR JK 139-statya','Adamdı abıroysızlandıratuǵın, bile tura jalǵan maǵlıwmatlardı tarqatıw.'],
+    fake:['Jalǵan informaciyanı tarqatıw','ÓzR HJtK 202-2-statya','Jámiyetlik tártipke qáwip tuwdıratuǵın, bile tura jalǵan informaciyanı tarqatıw.'],
+    label:['Jasalma intellekt kontentin belgilew talabın buzıw','ÓRN-1115 (21.01.2026)','Jasalma intellekt jaratqan kontent belgileniwi shárt.'],
+    access:['Informaciyaǵa nızamǵa qayshı kiriw','ÓzR JK, informaciyalıq texnologiyalar tarawındaǵı jınayatlar','Ziyanlı fayl yamasa siltew arqalı telefon, akkaunt yamasa kartaǵa kiriw.'],
+    intimate:['Intim sıpattaǵı materiallardı tarqatıw','ÓzR JK — kvalifikaciyanı yurist penen anıqlań','Bunday materiallardı razılıqsız jaratıw hám tarqatıw — awır huqıqbuzarlıq.']
+  },
+  planTitle:'Háreketler rejesi', evidence:'1. Dálillerdi saqlań', ofN:'/',
+  ev:['Fayldıń ózi, dáslepki halında','Jazısıwlar hám jiberiwshi profiliniń skrinshotları','Siltew, alınǵan sáne hám waqıt','Jiberiwshiniń telefon nomeri yamasa akkauntı','Aqsha awdarılǵan bolsa, cheklar hám kóshirmeler'],
+  where:'2. Qay jerge múráját etiw kerek',
+  whereList:[['IIB (miliciya)','102'],['Bankińiz','kartadaǵı nomer'],['Material jaylasqan platforma','«Shaǵım etiw» túymesi']],
+  stmtTitle:'3. IIBke arza', stmtSub:'Maydanlardı toltırıń — arza tekstin dúzip beremiz. Maǵlıwmatlar hesh jerge jiberilmeydi.',
+  fName:'F. A. Á.', fAddr:'Mánzil', fPhone:'Telefon', fDistrict:'Rayon / qala (arza basqı bólimi ushın)', fDate:'Waqıya sánesi', fDesc:'Ne bolǵanı (óz sózlerińiz benen)',
+  makeStmt:'Arza dúziw', copy:'Kóshirip alıw', download:'.txt júklep alıw', copied:'Tekst kóshirildi',
+  newCase:'Jańa jaǵday',
+  scTitle:'Ózin-ózi tekseriw', scSub:'Neni sezgenińizdi belgileń. Bul ekspertizanıń ornın baspaydı, biraq qarar qabıllawǵa járdem beredi.',
+  signs:['Tábiyǵıy emes kóz qısıw yamasa «qatıp qalǵan» názer','Júz, shash yamasa moyın shegarası anıq emes','Erinler dawısqa sáykes kelmeydi','Dawıs «metall»ǵa uqsaydı, dem alıw hám pauzalarsız','Qızıq barmaqlar, qulaqlar, zergerlik buyımlar, fondaǵı jazıwlar','Adam ózine tán bolmaǵan gáplerdi aytadı hám asıqtıradı'],
+  scLow:'Anıq belgiler az. Biraq aqsha sorasa — bári bir sol adamǵa ózińiz belgili nomer arqalı qońıraw etiń.',
+  scMid:'Jasalmalıq belgileri bar. Usı materialdaǵı ótinishler boyınsha háreket etpeń, basqa jol arqalı tekseriń.',
+  scHigh:'Jasalmalıq belgileri kóp. Itimal, bul dipfeyk. Huqıqıy járdemge ótiń.',
+  scGo:'Huqıqıy járdem alıw',
+  settings:'Úlken shrift',
+  privacy:'Sorawlarǵa juwaplar hám arza maǵlıwmatları brauzerińizde qaladı. Serverge tek siz tekseriw ushın jibergen súwret ketedi.',
+  qqNote:'',
+  stmt:(d)=>`${d.district||'[rayon / qala]'} IIB baslıǵına
+${d.addr||'[mánzil]'} mánzilinde jasawshı
+${d.name||'[F. A. Á.]'} tárepinen,
+tel.: ${d.phone||'[telefon]'}
+
+ARZA
+
+${d.date||'[sáne]'} kúni men tómendegi jaǵdayǵa dus keldim: ${d.sit}.
+
+${d.desc||'[ne bolǵanın jazıń: kim baylanıstı, ne talap etildi, siz ne istedińiz]'}
+
+Belgisiz shaxslardıń háreketlerinde tómendegi huqıqbuzarlıqlar belgileri bolıwı múmkin dep esaplayman:
+${d.viol}
+
+Usı jaǵday boyınsha tekseriw ótkeriwińizdi hám ayıplılardı juwapkerlikke tartıwıńızdı soraymán.
+
+Qosımsha etiledi:
+${d.ev}
+
+Sáne: ____________          Qol: ____________`
+}
+};
+
+const QSET = {
+  call:['money','paid','real'],
+  me:['real','spread','intimate','minor','money'],
+  star:['money','paid','label'],
+  news:['spread','label','real'],
+  link:['install','paid','money']
+};
+
+const S = { lang:'ru', screen:'home', sit:null, ans:{}, ev:{}, form:{}, signs:{}, stmt:'', auto:{ c1:false, c2:false, file:null, url:'', kind:'', st:'idle', status:'', score:null, err:'', code:'', prog:'', frames:[], models:[], whyFrame:0, dur:null, source:null, chunks:null, provider:'' }, cfg:{ audio:null } };
+try { S.auto.code = sessionStorage.getItem('haqiqat-code') || ''; } catch(e){}
+try { const saved = JSON.parse(localStorage.getItem('haqiqat-prefs')||'{}'); if (saved.lang && T[saved.lang]) S.lang = saved.lang; if (saved.qq) S.lang = 'qq'; if (saved.big) document.body.classList.add('big'); } catch(e){}
+const savePrefs = () => { try { localStorage.setItem('haqiqat-prefs', JSON.stringify({lang:S.lang, big:document.body.classList.contains('big')})); } catch(e){} };
+
+const t = () => T[S.lang];
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function violations(){
+  const a = S.ans, s = S.sit, v = [];
+  if (a.money && s === 'me') v.push('extortion');
+  else if (a.money) v.push('fraud');
+  if (a.real && (s === 'me' || s === 'call' || s === 'news')) v.push('pdata');
+  if (a.spread && (s === 'me' || s === 'news')) v.push(s === 'news' ? 'fake' : 'libel');
+  if (a.spread && s === 'news' && a.real) v.push('libel');
+  if (a.intimate) v.push('intimate');
+  if (a.label === false && (s === 'star' || s === 'news')) v.push('label');
+  if (a.install) v.push('access');
+  return [...new Set(v)];
+}
+
+function header(){
+  const L = (code, label) => `<button data-lang="${code}" aria-pressed="${S.lang===code}">${label}</button>`;
+  return `<div class="top">
+    <button class="brand" data-go="home" aria-label="Haqiqat — на главную"><span class="logo">${ICON.shield}</span>Haqiqat</button>
+    <div class="langs" role="group" aria-label="Язык / Til">${L('ru','RU')}${L('uz','UZ')}${L('qq','QQ')}</div>
+  </div>`;
+}
+const backBtn = (to) => `<button class="back" data-go="${to}">‹ ${t().back}</button>`;
+
+function home(){
+  const x = t();
+  const opts = Object.keys(x.sit).map(k => `<button class="opt" data-sit="${k}"><span class="ico">${svg(ICON[k])}</span><span><div class="t">${x.sit[k][0]}</div><div class="s">${x.sit[k][1]}</div></span></button>`).join('');
+  return `${header()}
+  <div class="stack">
+    <div class="hero"><h1>${x.heroTitle}</h1><p>${x.heroSub}</p></div>
+    ${opts}
+    <button class="opt" data-go="auto" style="border-color:#B2CCE6"><span class="ico">${svg(ICON.cam)}</span><span><div class="t">${x.auto}</div><div class="s">${x.autoSub}</div></span></button>
+    <button class="opt" data-go="selfcheck" style="background:var(--accent-soft);border-color:#B2CCE6"><span class="ico" style="background:#fff">${svg(ICON.eye)}</span><span><div class="t">${x.selfcheck}</div><div class="s">${x.selfcheckSub}</div></span></button>
+  </div>
+  <div class="foot stack">
+    <label class="switch card small"><span>${x.settings}</span><input type="checkbox" id="bigfont" ${document.body.classList.contains('big')?'checked':''}></label>
+    <p class="small muted">${x.privacy}</p>
+  </div>`;
+}
+
+function questions(){
+  const x = t(), qs = QSET[S.sit];
+  const all = qs.every(k => S.ans[k] !== undefined);
+  const rows = qs.map(k => `<div class="q"><span style="font-weight:600">${x.q[k]}</span>
+    <div class="yn" role="group" aria-label="${esc(x.q[k])}">
+      <button data-q="${k}" data-v="1" aria-pressed="${S.ans[k]===true}">${x.yes}</button>
+      <button data-q="${k}" data-v="0" aria-pressed="${S.ans[k]===false}">${x.no}</button>
+    </div></div>`).join('');
+  return `${header()}${backBtn('home')}
+  <div class="stack">
+    <p class="small muted">${x.sit[S.sit][0]}</p>
+    <h1>${x.questionsTitle}</h1>
+    <div class="card" style="padding:2px 16px">${rows}</div>
+    <button class="btn" data-go="result" ${all?'':'disabled'}>${all ? x.next : x.answerAll}</button>
+  </div>`;
+}
+
+function result(){
+  const x = t(), v = violations();
+  const urgent = [];
+  if (S.ans.paid) urgent.push(`<div class="alert red"><b>${x.urgentPaid}</b></div>`);
+  if (S.ans.minor) urgent.push(`<div class="alert red"><b>${x.urgentMinor}</b></div>`);
+  if (S.ans.intimate) urgent.push(`<div class="alert orange"><b>${x.urgentIntimate}</b></div>`);
+  const list = v.length ? v.map(k => `<div class="viol"><b>${x.viol[k][0]}</b><span class="law">${x.viol[k][1]}</span><span class="small muted">${x.viol[k][2]}</span></div>`).join('')
+    : `<div class="alert green">${x.noViol}</div>`;
+  return `${header()}${backBtn('questions')}
+  <div class="stack">
+    <h1>${x.resultTitle}</h1>
+    ${urgent.join('')}
+    <h2>${x.possible}</h2>
+    ${list}
+    <p class="small muted">${x.disclaimer}</p>
+    <button class="btn" data-go="plan">${x.toPlan}</button>
+  </div>`;
+}
+
+function plan(){
+  const x = t(), n = x.ev.filter((_, i) => S.ev[i]).length;
+  const ev = x.ev.map((e, i) => `<label class="chk"><input type="checkbox" data-ev="${i}" ${S.ev[i]?'checked':''}><span>${e}</span></label>`).join('');
+  const where = x.whereList.map(w => `<div class="row"><span>${w[0]}</span><b>${w[1]}</b></div>`).join('');
+  const f = (id, label, type) => `<label class="field">${label}${type==='area' ? `<textarea data-f="${id}">${esc(S.form[id]||'')}</textarea>` : `<input type="${type||'text'}" data-f="${id}" value="${esc(S.form[id]||'')}">`}</label>`;
+  return `${header()}${backBtn('result')}
+  <div class="stack">
+    <h1>${x.planTitle}</h1>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>${x.evidence}</h2><span class="small" style="color:var(--accent);font-weight:600">${n} ${x.ofN} ${x.ev.length}</span></div>${ev}</div>
+    <div class="card"><h2 style="margin-bottom:4px">${x.where}</h2>${where}</div>
+    <div class="card stack"><h2>${x.stmtTitle}</h2><p class="small muted">${x.stmtSub}</p>
+      ${f('name', x.fName)}${f('addr', x.fAddr)}${f('phone', x.fPhone, 'tel')}${f('district', x.fDistrict)}${f('date', x.fDate, 'date')}${f('desc', x.fDesc, 'area')}
+      <button class="btn" data-act="stmt">${x.makeStmt}</button>
+    </div>
+    <div id="stmtOut">${S.stmt ? stmtBlock() : ''}</div>
+    <button class="btn link" data-act="reset">${x.newCase}</button>
+  </div>`;
+}
+
+function buildStmt(){
+  const x = t(), v = violations();
+  const evs = x.ev.filter((_, i) => S.ev[i]);
+  const d = Object.assign({}, S.form);
+  if (d.date) { const p = d.date.split('-'); if (p.length === 3) d.date = p[2] + '.' + p[1] + '.' + p[0]; }
+  d.sit = x.sit[S.sit][0].toLowerCase() + ' (' + x.sit[S.sit][1].toLowerCase() + ')';
+  d.viol = v.length ? v.map(k => '— ' + x.viol[k][0] + ' (' + x.viol[k][1] + ')').join('\n') : '— [укажите]';
+  d.ev = evs.length ? evs.map((e, i) => (i + 1) + '. ' + e).join('\n') : '1. [перечислите материалы]';
+  return x.stmt(d);
+}
+function stmtBlock(){
+  const x = t();
+  return `<div class="stack"><pre class="doc">${esc(S.stmt)}</pre>
+    <div style="display:flex;gap:10px"><button class="btn ghost" data-act="copy">${x.copy}</button><button class="btn ghost" data-act="dl">${x.download}</button></div></div>`;
+}
+
+function selfcheck(){
+  const x = t(), n = x.signs.filter((_, i) => S.signs[i]).length;
+  const pct = Math.round(n / x.signs.length * 100);
+  const lvl = n >= 4 ? ['scHigh','red','#B42318'] : n >= 2 ? ['scMid','orange','#B54708'] : ['scLow','green','#067647'];
+  const items = x.signs.map((s, i) => `<label class="chk"><input type="checkbox" data-sign="${i}" ${S.signs[i]?'checked':''}><span>${s}</span></label>`).join('');
+  return `${header()}${backBtn('home')}
+  <div class="stack">
+    <h1>${x.scTitle}</h1>
+    <p class="muted">${x.scSub}</p>
+    <div class="card">${items}</div>
+    <div class="meter" aria-hidden="true"><span style="width:${Math.max(pct,4)}%;background:${lvl[2]}"></span></div>
+    <div class="alert ${lvl[1]}">${x[lvl[0]]}</div>
+    ${n >= 2 ? `<button class="btn" data-go="home">${x.scGo}</button>` : ''}
+  </div>`;
+}
+
+
+function media(A){
+  if (!A.url) return '';
+  if (A.kind === 'audio') return `<audio src="${A.url}" controls preload="metadata" style="width:100%"></audio>`;
+  return A.kind === 'video'
+    ? `<video class="preview" src="${A.url}" controls muted playsinline preload="metadata"></video>`
+    : `<img class="preview" src="${A.url}" alt="">`;
+}
+const COLORS = { red:'var(--danger)', green:'var(--ok)', orange:'var(--warn)' };
+function auto(){
+  const x = t(), A = S.auto;
+  let body = '';
+  if (A.st === 'done'){
+    const r = (A.kind === 'audio' && x.aResAud[A.status]) || x.aRes[A.status] || [A.status, 'orange'];
+    const color = COLORS[r[1]];
+    const frames = A.kind === 'video' && A.frames.length ? `<div class="card stack"><h2>${x.aFrames}</h2>
+        <div style="display:grid;grid-template-columns:repeat(${A.frames.length},minmax(0,1fr));gap:8px">
+        ${A.frames.map((f, i) => { const fr = x.aRes[f.status] || [f.status,'orange']; return `<div style="display:flex;flex-direction:column;gap:4px">
+          <img src="${f.thumb}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#E4E7EC">
+          <span class="small" style="font-weight:700;color:${COLORS[fr[1]]}">${f.score !== null ? Math.round(f.score) + '%' : '—'}</span>
+          <span class="small muted">${x.aFrame} ${i + 1}</span></div>`; }).join('')}
+        </div></div>` : '';
+    body = `${A.kind === 'video' ? '' : media(A)}
+      <div class="alert ${r[1]}" role="status">
+        ${A.score !== null ? `<div style="display:flex;align-items:baseline;gap:10px"><span class="score" style="color:${color}">${Math.round(A.score)}%</span><span class="small muted">${A.kind === 'video' ? x.aVideoScore : x.aScore}</span></div>` : ''}
+        <b>${r[0]}</b>
+      </div>
+      ${A.score !== null ? `<div class="meter" aria-hidden="true"><span style="width:${Math.max(4, Math.round(A.score))}%;background:${color}"></span></div>` : ''}
+      ${frames}
+      ${why(A, x)}
+      <p class="small muted">${A.kind === 'audio' ? x.aNoteAud : x.aNote}</p>
+      <button class="btn" data-go="home">${x.aGoLegal}</button>
+      <button class="btn link" data-act="again">${x.aAgain}</button>`;
+  } else if (A.st === 'busy'){
+    body = `${media(A)}
+      <div class="card" style="display:flex;gap:14px;align-items:center" role="status"><span class="spin" aria-hidden="true"></span><span>${A.prog || x.aChecking}</span></div>`;
+  } else {
+    const ready = A.c1 && A.c2 && A.file;
+    body = `<div class="card stack"><h2>${x.aConsent}</h2>
+        <label class="chk"><input type="checkbox" id="ac1" ${A.c1?'checked':''}><span>${x.aC1}</span></label>
+        <label class="chk"><input type="checkbox" id="ac2" ${A.c2?'checked':''}><span>${x.aC2}</span></label>
+        <a href="/privacy.html" class="small" style="color:var(--accent);font-weight:600">${x.aPolicy}</a>
+      </div>
+      ${media(A)}
+      <label class="btn ghost filebtn">${A.file ? x.aChange : x.aPick}<input type="file" id="autofile" accept="image/jpeg,image/png,image/webp,video/*,audio/*,.ogg,.oga,.opus,.mp3,.m4a,.wav,.aac,.flac"></label>
+      <p class="small muted">${x.aFormats}</p>
+      ${A.kind === 'video' ? `<div class="alert orange small">${x.aVideoNote}</div>` : ''}
+      ${A.kind === 'audio' ? `<div class="alert orange small">${S.cfg.audio === 'resemble' ? x.aAudioNoteRs : x.aAudioNote}${A.dur ? '<br><b>' + x.aAudioDur.replace('{d}', fmtDur(A.dur)) + '</b>' : ''}</div>` : ''}
+      <label class="field">${x.aCode}<input type="text" id="acode" inputmode="numeric" autocomplete="off" value="${esc(A.code)}"></label>
+      ${A.err ? `<div class="alert orange" role="alert">${A.err}</div>` : ''}
+      <button class="btn" data-act="check" ${ready?'':'disabled'}>${x.aCheck}</button>`;
+  }
+  return `${header()}${A.st === 'busy' ? '' : backBtn('home')}
+  <div class="stack"><h1>${x.aTitle}</h1>${body}</div>`;
+}
+
+// Блок «На чём основан вывод»: какие детекторы Reality Defender сработали и насколько сильно.
+// Имена детекторов вида rd-full-oak-img разбираем на тип проверки (oak) и область (лицо / всё фото).
+function why(A, x){
+  const ms = (A.models || []).map(m => {
+    const n = String(m.name || '').toLowerCase();
+    const key = ['cedar','elm','oak','pine','context','everest','marconi','slim','resemble'].find(k => n.includes(k));
+    if (!key || typeof m.score !== 'number') return null;
+    const area = (key === 'context' || key === 'resemble' || n.includes('aud')) ? '' : (n.includes('full') ? 'full' : 'face');
+    return { key, area, score: m.score };
+  }).filter(Boolean).sort((a, b) => b.score - a.score);
+  const extra = (A.chunks && A.chunks.total ? `<p>${x.aChunks.replace('{f}', A.chunks.fake).replace('{n}', A.chunks.total)}</p>` : '')
+    + (A.source ? `<p><b>${esc(x.aSrc.replace('{s}', srcName(A.source)))}</b></p>` : '');
+  if (!ms.length && !extra) return '';
+  const lvl = s => s >= 70 ? 2 : s >= 40 ? 1 : 0;
+  const col = s => s >= 70 ? COLORS.red : s >= 40 ? COLORS.orange : COLORS.green;
+  const name = m => x.aDet[m.key][0] + (m.area ? ' — ' + x.aArea[m.area] : '');
+  const top = ms.filter(m => m.score >= 40).slice(0, 3);
+  const lead = top.length
+    ? `<p><b>${x.aWhyTop}</b> ${top.map(m => esc(name(m)) + ' (' + x.aLvl[lvl(m.score)] + ')').join('; ')}.</p>`
+    : `<p>${x.aWhyNone}</p>`;
+  return `<div class="card stack"><h2>${x.aWhy}</h2>
+    ${A.whyFrame ? `<p class="small muted">${x.aWhyFrame.replace('{i}', A.whyFrame)}</p>` : ''}
+    ${ms.length ? lead : ''}
+    ${extra}
+    <div>${ms.map(m => `<div class="det">
+      <div class="row"><b class="small">${esc(name(m))}</b><span class="small" style="font-weight:700;color:${col(m.score)}">${Math.round(m.score)}%</span></div>
+      <div class="bar" aria-hidden="true"><span style="width:${Math.max(3, Math.round(m.score))}%;background:${col(m.score)}"></span></div>
+      <span class="small muted">${esc(x.aDet[m.key][1])}</span></div>`).join('')}</div>
+    <p class="small muted">${x.aWhyNote} ${x.aBy.replace('{p}', A.provider === 'resemble' ? 'Resemble AI' : 'Reality Defender')}</p>
+  </div>`;
+}
+
+function resetAuto(){
+  const A = S.auto;
+  if (A.url) { try { URL.revokeObjectURL(A.url); } catch(e){} }
+  Object.assign(A, { file:null, url:'', kind:'', st:'idle', status:'', score:null, err:'', prog:'', frames:[], models:[], whyFrame:0, dur:null, source:null, chunks:null, provider:'' });
+}
+
+// Уменьшает слишком большие фото, чтобы уложиться в лимит запроса.
+function prepareImage(file){
+  return new Promise((resolve) => {
+    if (file.size <= 3.5 * 1024 * 1024) { resolve(file); return; }
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 2048 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u);
+      c.toBlob((b) => resolve(b || file), 'image/jpeg', 0.92);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); resolve(file); };
+    img.src = u;
+  });
+}
+
+// Вырезает кадры из видео прямо в телефоне. Само видео никуда не отправляется.
+function extractFrames(file, points){
+  return new Promise((resolve, reject) => {
+    const v = document.createElement('video');
+    const u = URL.createObjectURL(file);
+    const frames = [];
+    let i = 0, done = false;
+    const finish = (err) => { if (done) return; done = true; clearTimeout(timer); v.removeAttribute('src'); try { v.load(); } catch(e){} URL.revokeObjectURL(u); err ? reject(err) : resolve(frames); };
+    const timer = setTimeout(() => finish(new Error('video')), 45000);
+    v.muted = true; v.playsInline = true; v.preload = 'auto';
+    v.onerror = () => finish(new Error('video'));
+    const grab = () => {
+      try {
+        const w = v.videoWidth, h = v.videoHeight;
+        if (!w || !h) { finish(new Error('video')); return; }
+        const k = Math.min(1, 1280 / Math.max(w, h));
+        const c = document.createElement('canvas');
+        c.width = Math.round(w * k); c.height = Math.round(h * k);
+        c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+        const thumb = c.toDataURL('image/jpeg', 0.6);
+        c.toBlob((b) => {
+          if (!b) { finish(new Error('video')); return; }
+          frames.push({ blob: b, thumb });
+          i++;
+          if (i < points.length) seek(); else finish();
+        }, 'image/jpeg', 0.92);
+      } catch (e) { finish(new Error('video')); }
+    };
+    const seek = () => {
+      const d = isFinite(v.duration) && v.duration > 0 ? v.duration : 0;
+      const tgt = Math.min(Math.max(0.05, d * points[i]), Math.max(0, d - 0.05));
+      if (Math.abs(v.currentTime - tgt) < 0.01) { setTimeout(grab, 50); return; }
+      v.currentTime = tgt;
+    };
+    v.onseeked = () => setTimeout(grab, 60);
+    v.onloadeddata = () => seek();
+    v.src = u;
+  });
+}
+
+function toBase64(blob){
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1] || '');
+    r.onerror = reject;
+    r.readAsDataURL(blob);
+  });
+}
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+function fail_(code){ const e = new Error(code); e.code = code; return e; }
+
+// Проверяет одно изображение через наш сервер и возвращает {status, score}.
+async function checkOne(blob, headers){
+  const data = await toBase64(blob);
+  const res = await fetch('/api/check-start', { method:'POST', headers, body: JSON.stringify({ type: blob.type || 'image/jpeg', data }) });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok || !j.requestId) throw fail_(j.error || 'def');
+  for (let k = 0; k < 40; k++) {
+    await sleep(k < 3 ? 2000 : 3000);
+    const r2 = await fetch('/api/check-result?id=' + encodeURIComponent(j.requestId), { headers });
+    const d = await r2.json().catch(() => ({}));
+    if (!r2.ok) throw fail_(d.error || 'def');
+    if (d.done) return { status: d.status, score: (typeof d.score === 'number') ? d.score : null, models: Array.isArray(d.models) ? d.models : [], source: d.source || null, chunks: d.chunks || null, provider: d.provider || '' };
+  }
+  throw fail_('timeout');
+}
+
+// Аудио: определяем формат по типу или расширению (у голосовых .ogg/.opus тип часто пустой).
+const AUDIO_EXT = { ogg:'audio/ogg', oga:'audio/ogg', opus:'audio/ogg', mp3:'audio/mpeg', m4a:'audio/mp4', wav:'audio/wav', aac:'audio/aac', flac:'audio/flac' };
+function audioType(f){
+  const ext = ((f.name || '').match(/\.([a-z0-9]+)$/i) || [])[1];
+  if (ext && AUDIO_EXT[ext.toLowerCase()]) return AUDIO_EXT[ext.toLowerCase()];
+  const t = (f.type || '').toLowerCase();
+  if (t === 'audio/x-m4a') return 'audio/mp4';
+  if (t === 'audio/x-wav') return 'audio/wav';
+  return ['audio/ogg','audio/opus','audio/mpeg','audio/mp4','audio/aac','audio/wav','audio/flac'].includes(t) ? t : '';
+}
+// Длительность записи в секундах (или null, если браузер не смог её определить).
+function audioDuration(f){
+  return new Promise(resolve => {
+    try {
+      const a = document.createElement('audio'), u = URL.createObjectURL(f);
+      const done = v => { try { URL.revokeObjectURL(u); } catch(e){} resolve(v); };
+      a.preload = 'metadata';
+      a.onloadedmetadata = () => done(isFinite(a.duration) && a.duration > 0 ? a.duration : null);
+      a.onerror = () => done(null);
+      setTimeout(() => done(null), 5000);
+      a.src = u;
+    } catch(e){ resolve(null); }
+  });
+}
+const fmtDur = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+
+// Ограничения по длительности зависят от сервиса: Reality Defender — 12 с…5 мин,
+// Resemble AI — 3 с…2 мин (Resemble берёт оплату за каждую секунду, поэтому длинные записи не принимаем).
+function audioLimits(){ return S.cfg.audio === 'resemble' ? { min:3, max:120 } : { min:12, max:300 }; }
+const SRC_NAMES = { elevenlabs:'ElevenLabs', resemble_ai:'Resemble AI', openai:'OpenAI', playht:'PlayHT', azure:'Microsoft Azure', google:'Google', amazon:'Amazon Polly' };
+const srcName = s => SRC_NAMES[s] || s.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+
+const RANK = { FAKE:3, SUSPICIOUS:2, AUTHENTIC:1 };
+async function runCheck(){
+  const A = S.auto, x = () => t();
+  if (!(A.c1 && A.c2 && A.file)) return;
+  A.err = ''; A.prog = ''; A.frames = []; A.st = 'busy'; render(true);
+  const headers = { 'Content-Type': 'application/json' };
+  if (A.code) headers['x-access-code'] = A.code;
+  try {
+    if (A.kind === 'video') {
+      const frames = await extractFrames(A.file, [0.15, 0.5, 0.85]).catch(() => { throw fail_('video'); });
+      if (!frames.length) throw fail_('video');
+      for (let i = 0; i < frames.length; i++) {
+        A.prog = x().aFrameProg.replace('{i}', i + 1).replace('{n}', frames.length); render();
+        const r = await checkOne(frames[i].blob, headers);
+        A.frames.push({ thumb: frames[i].thumb, status: r.status, score: r.score, models: r.models });
+      }
+      const valid = A.frames.filter(f => RANK[f.status]);
+      if (valid.length) {
+        const worst = valid.reduce((m, f) => (RANK[f.status] > RANK[m.status] || (RANK[f.status] === RANK[m.status] && (f.score || 0) > (m.score || 0))) ? f : m);
+        A.status = worst.status; A.models = worst.models || []; A.whyFrame = A.frames.indexOf(worst) + 1;
+        const scores = valid.map(f => f.score).filter(v => typeof v === 'number');
+        A.score = scores.length ? Math.max(...scores) : null;
+      } else { A.status = A.frames[0].status; A.score = null; A.models = []; A.whyFrame = 0; }
+    } else if (A.kind === 'audio') {
+      const type = audioType(A.file);
+      const d = A.dur || await audioDuration(A.file);
+      const lim = audioLimits();
+      if (d && d < lim.min) throw fail_('short');
+      if (d && d > lim.max) throw fail_('long');
+      if (A.file.size > 4 * 1024 * 1024) throw fail_('too_big');
+      const r = await checkOne(new Blob([A.file], { type }), headers);
+      A.status = r.status; A.score = r.score; A.models = r.models || []; A.whyFrame = 0;
+      A.source = r.source; A.chunks = r.chunks; A.provider = r.provider;
+    } else {
+      const blob = await prepareImage(A.file);
+      const r = await checkOne(blob, headers);
+      A.status = r.status; A.score = r.score; A.models = r.models || []; A.whyFrame = 0;
+    }
+    A.st = 'done'; A.prog = ''; render(true);
+  } catch (e) {
+    const code = e && e.code ? e.code : (navigator.onLine === false ? 'offline' : 'def');
+    const lim = audioLimits(); A.st = 'idle'; A.prog = ''; A.err = (x().aErr[code] || x().aErr.def).replace('{s}', lim.min).replace('{m}', Math.round(lim.max / 60)); render();
+  }
+}
+
+const SCREENS = { home, questions, result, plan, selfcheck, auto };
+const app = document.getElementById('app');
+function render(focusTop){
+  document.documentElement.lang = S.lang === 'qq' ? 'kaa' : S.lang;
+  app.innerHTML = SCREENS[S.screen]();
+  if (focusTop) window.scrollTo(0, 0);
+}
+function go(s){ if (S.screen === 'auto' && s !== 'auto' && S.auto.st !== 'busy') resetAuto(); S.screen = s; render(true); }
+
+function toast(msg){ const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1800); }
+
+app.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.lang){ S.lang = b.dataset.lang; savePrefs(); if (S.stmt) S.stmt = buildStmt(); render(); return; }
+  if (b.dataset.go){ go(b.dataset.go); return; }
+  if (b.dataset.sit){ S.sit = b.dataset.sit; S.ans = {}; S.stmt = ''; go('questions'); return; }
+  if (b.dataset.q){ S.ans[b.dataset.q] = b.dataset.v === '1'; render(); return; }
+  const act = b.dataset.act;
+  if (act === 'stmt'){ S.stmt = buildStmt(); document.getElementById('stmtOut').innerHTML = stmtBlock(); document.getElementById('stmtOut').scrollIntoView({behavior:'smooth'}); return; }
+  if (act === 'copy'){ const done = () => toast(t().copied); if (navigator.clipboard) navigator.clipboard.writeText(S.stmt).then(done, () => fallbackCopy()); else fallbackCopy(); return; }
+  if (act === 'dl'){ try { const blob = new Blob([S.stmt], {type:'text/plain;charset=utf-8'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (S.lang === 'uz' ? 'ariza' : S.lang === 'qq' ? 'arza' : 'zayavlenie') + '.txt'; document.body.appendChild(a); a.click(); a.remove(); } catch(e){} return; }
+  if (act === 'check'){ runCheck(); return; }
+  if (act === 'again'){ resetAuto(); render(); return; }
+  if (act === 'reset'){ S.sit = null; S.ans = {}; S.ev = {}; S.form = {}; S.stmt = ''; go('home'); return; }
+});
+function fallbackCopy(){ const ta = document.createElement('textarea'); ta.value = S.stmt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(t().copied); } catch(e){} ta.remove(); }
+
+app.addEventListener('change', (e) => {
+  const el = e.target;
+  if (el.id === 'ac1'){ S.auto.c1 = el.checked; render(); return; }
+  if (el.id === 'ac2'){ S.auto.c2 = el.checked; render(); return; }
+  if (el.id === 'autofile'){ const f = el.files && el.files[0]; if (f){ if (S.auto.url) { try { URL.revokeObjectURL(S.auto.url); } catch(e){} } S.auto.file = f; S.auto.kind = audioType(f) ? 'audio' : (f.type || '').startsWith('video/') || /\.(mp4|mov|m4v|webm|3gp|mkv|avi)$/i.test(f.name || '') ? 'video' : 'image'; S.auto.url = URL.createObjectURL(f); S.auto.err = ''; S.auto.frames = []; S.auto.dur = null; if (S.auto.kind === 'audio') audioDuration(f).then(d => { if (S.auto.file === f) { S.auto.dur = d; render(); } }); } render(); return; }
+  if (el.id === 'bigfont'){ document.body.classList.toggle('big', el.checked); savePrefs(); return; }
+  if (el.dataset.ev !== undefined){ S.ev[el.dataset.ev] = el.checked; render(); return; }
+  if (el.dataset.sign !== undefined){ S.signs[el.dataset.sign] = el.checked; render(); return; }
+});
+app.addEventListener('input', (e) => { const el = e.target; if (el.dataset.f) S.form[el.dataset.f] = el.value; if (el.id === 'acode'){ S.auto.code = el.value.trim(); try { sessionStorage.setItem('haqiqat-code', S.auto.code); } catch(err){} } });
+
+render();
+// Узнаём, какой сервис проверяет голос (Reality Defender или Resemble AI).
+fetch('/api/config').then(r => r.json()).then(c => { S.cfg.audio = c && c.audio || null; if (S.screen === 'auto') render(); }).catch(() => {});
+})();
+</script>
+</body>
+</html>
